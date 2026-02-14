@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Practice - Live Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            background: transparent;
+            padding: 40px 20px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 2em;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        .header-dots {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            justify-content: flex-end;
+        }
+
+        .header-dot {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+        }
+
+        .header-dot.pink { background: #FFA1B3; }
+        .header-dot.purple { background: #A7B5FF; }
+        .header-dot.blue { background: #4B96FF; }
+
+        .section-heading {
+            font-size: 1.3em;
+            font-weight: bold;
+            color: #00178F;
+            margin: 0;
+        }
+
+        .main-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            align-items: stretch;
+        }
+
+        /* CSS Editor Section */
+        .editor-section {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .editor-header {
+            background: #e8eaf6;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            padding: 15px 20px;
+        }
+
+        .editor-box {
+            background: #e8eaf6;
+            border-radius: 15px;
+            padding: 15px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            min-height: 400px;
+            max-height: 450px;
+            overflow-y: auto;
+        }
+
+        #cssEditor {
+            flex-grow: 1;
+            background: #e8eaf6;
+            color: #333;
+            border: none;
+            border-radius: 10px;
+            padding: 15px;
+            font-family: 'Consolas', 'Monaco', 'Courier New', monospace;
+            font-size: 0.95em;
+            line-height: 1.6;
+            outline: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .css-selector {
+            color: #79a521;
+        }
+
+        .css-property {
+            color: #9c0a5b;
+        }
+
+        .css-value {
+            color: #508cce;
+        }
+
+        .css-important {
+            color: #ee9a04;
+        }
+
+        .css-bracket {
+            color: #00178F;
+        }
+
+        .css-comment {
+            color: #7a8998;
+            font-style: italic;
+        }
+
+        .editor-info {
+            color: #888;
+            font-size: 0.85em;
+            margin-top: 8px;
+            padding: 0 5px;
+            font-family: 'Lato', sans-serif;
+        }
+
+        /* Preview Section */
+        .preview-section {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .preview-header {
+            background: #e8eaf6;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            padding: 15px 20px;
+        }
+
+        .preview-content-box {
+            background: #e8eaf6;
+            border-radius: 15px;
+            padding: 20px;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .preview-container {
+            width: 100%;
+            flex-grow: 1;
+            perspective: 1000px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 0;
+        }
+
+        .flipcard {
+            width: 100%;
+            max-width: 300px;
+            height: 200px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s;
+        }
+
+        .flipcard.flipped {
+            transform: rotateY(180deg);
+        }
+
+        .flipcard-face {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        .flipcard-back {
+            transform: rotateY(180deg);
+        }
+
+        .flipcard-title {
+            font-size: 1.8em;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-align: center;
+            color: #333;
+        }
+
+        .flipcard-text {
+            font-size: 1.1em;
+            text-align: center;
+            line-height: 1.6;
+            color: #666;
+        }
+
+        .flip-button {
+            padding: 12px 40px;
+            font-size: 0.9em;
+            font-family: 'Lato', sans-serif;
+            font-weight: bold;
+            background-color: #FF708C;
+            color: #00178F;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            align-self: center;
+            margin-top: 15px;
+        }
+
+        .flip-button:hover {
+            background-color: #FFA2B6;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-content {
+                grid-template-columns: 1fr;
+            }
+
+            .editor-box {
+                min-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header-dots">
+            <div class="header-dot pink"></div>
+            <div class="header-dot purple"></div>
+            <div class="header-dot blue"></div>
+        </div>
+        <div class="main-content">
+            <!-- CSS Editor Section -->
+            <div class="editor-section">
+                <div class="editor-header">
+                    <div class="section-heading">Edit CSS</div>
+                </div>
+                <div class="editor-box">
+                    <div
+                        id="cssEditor"
+                        contenteditable="true"
+                        spellcheck="false">/* Write your CSS here and see it apply in real-time! */
+
+.flipcard {
+  width: 100%;
+  max-width: 300px;
+  height: 200px;
+}
+
+.flipcard.flipped {
+  transform: rotateY(180deg);
+}
+
+.flipcard-face {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  padding: 40px;
+}
+
+.flipcard-back {
+  transform: rotateY(180deg);
+}
+
+.flipcard-title {
+  color: #333;
+  font-size: 1.8em;
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.flipcard-text {
+  color: #666;
+  font-size: 1.1em;
+  line-height: 1.6;
+}
+
+.flip-button {
+  background-color: #FF708C;
+  color: #00178F;
+  padding: 12px 40px;
+  border-radius: 25px;
+  font-weight: bold;
+}</div>
+                    <div class="editor-info">💡 Tip: Edit the CSS above to see changes instantly on the card!</div>
+                </div>
+            </div>
+
+            <!-- Preview Section -->
+            <div class="preview-section">
+                <div class="preview-header">
+                    <div class="section-heading">Live Preview</div>
+                </div>
+                <div class="preview-content-box">
+                    <div class="preview-container">
+                        <div class="flipcard" id="flipcard">
+                            <div class="flipcard-face">
+                                <div class="flipcard-title">Front Title</div>
+                                <div class="flipcard-text">This is the front of the card</div>
+                            </div>
+                            <div class="flipcard-face flipcard-back">
+                                <div class="flipcard-title">Back Title</div>
+                                <div class="flipcard-text">This is the back of the card</div>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="flip-button" id="flipButton">Flip Card</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const cssEditor = document.getElementById('cssEditor');
+        const flipcard = document.getElementById('flipcard');
+        const flipButton = document.getElementById('flipButton');
+        let styleElement = null;
+        let isApplyingHighlight = false;
+
+        // Initialize style element
+        function initStyleElement() {
+            if (!styleElement) {
+                styleElement = document.createElement('style');
+                document.head.appendChild(styleElement);
+            }
+        }
+
+        // Get plain text content
+        function getPlainText() {
+            return cssEditor.innerText;
+        }
+
+        // Apply syntax highlighting
+        function highlightSyntax(text) {
+            // Escape HTML
+            let highlighted = text
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;');
+
+            // Split by lines to process line by line
+            let lines = highlighted.split('\n');
+            let result = [];
+
+            for (let line of lines) {
+                let processedLine = line;
+
+                // Skip lines that are already highlighted
+                if (processedLine.includes('<span')) {
+                    result.push(processedLine);
+                    continue;
+                }
+
+                // Highlight comments
+                processedLine = processedLine.replace(
+                    /\/\*[\s\S]*?\*\//g,
+                    (match) => `<span class="css-comment">${match}</span>`
+                );
+                processedLine = processedLine.replace(
+                    /\/\/.*?$/g,
+                    (match) => `<span class="css-comment">${match}</span>`
+                );
+
+                // Highlight selectors (text before {)
+                processedLine = processedLine.replace(
+                    /^(\s*)([^{}:;]*?)(\{)/g,
+                    (match, indent, selector, bracket) => {
+                        if (!selector.includes('span')) {
+                            return `${indent}<span class="css-selector">${selector.trim()}</span> <span class="css-bracket">${bracket}</span>`;
+                        }
+                        return match;
+                    }
+                );
+
+                // Highlight closing brackets
+                processedLine = processedLine.replace(
+                    /(\})/g,
+                    '<span class="css-bracket">}</span>'
+                );
+
+                // Highlight properties and values (more lenient)
+                processedLine = processedLine.replace(
+                    /([a-z-]+)(\s*)(:)(\s*)([^;}\n]*)(;)?/gi,
+                    (match) => {
+                        // Only process if it looks like a property line (contains a colon)
+                        if (match.includes(':') && !match.includes('span')) {
+                            const parts = match.split(':');
+                            if (parts.length === 2) {
+                                const prop = parts[0].trim();
+                                const valueAndSemicolon = parts[1];
+                                const hasSemicolon = valueAndSemicolon.includes(';');
+                                const value = valueAndSemicolon.replace(';', '').trim();
+                                
+                                if (hasSemicolon) {
+                                    return `<span class="css-property">${prop}</span>: <span class="css-value">${value}</span><span class="css-bracket">;</span>`;
+                                } else {
+                                    // Incomplete line - just highlight the property, leave value as-is
+                                    return `<span class="css-property">${prop}</span>: ${value}`;
+                                }
+                            }
+                        }
+                        return match;
+                    }
+                );
+
+                result.push(processedLine);
+            }
+
+            return result.join('\n');
+        }
+
+        // Apply CSS from editor
+        function applyCss() {
+            initStyleElement();
+            try {
+                const plainText = getPlainText();
+                styleElement.textContent = plainText;
+            } catch (e) {
+                console.log('Waiting for valid CSS...');
+            }
+        }
+
+        // Handle Enter key - insert newline with proper indentation
+        cssEditor.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                
+                const selection = window.getSelection();
+                if (selection.rangeCount === 0) return;
+                
+                const range = selection.getRangeAt(0);
+                const plainText = getPlainText();
+                
+                // Get cursor position
+                const preCaretRange = range.cloneRange();
+                preCaretRange.selectNodeContents(cssEditor);
+                preCaretRange.setEnd(range.endContainer, range.endOffset);
+                const cursorPos = preCaretRange.toString().length;
+                
+                // Find the start of the current line
+                let lineStart = plainText.lastIndexOf('\n', cursorPos - 1) + 1;
+                const currentLine = plainText.substring(lineStart, cursorPos);
+                
+                // Get indentation of current line
+                const indentMatch = currentLine.match(/^(\s*)/);
+                const currentIndent = indentMatch ? indentMatch[1] : '';
+                
+                // Check if current line ends with { to add extra indent
+                let newIndent = currentIndent;
+                if (currentLine.trim().endsWith('{')) {
+                    // Line ends with opening brace, add extra indentation
+                    newIndent = currentIndent + '  ';
+                } else if (!currentLine.trim() || currentLine.trim().endsWith('}')) {
+                    // If line is empty or ends with closing brace, keep same indent
+                    newIndent = currentIndent;
+                }
+                // Otherwise keep the same indentation (for new properties)
+                
+                // Insert newline with indentation
+                const newlineWithIndent = '\n' + newIndent;
+                const newText = document.createTextNode(newlineWithIndent);
+                range.insertNode(newText);
+                range.setStartAfter(newText);
+                range.collapse(true);
+                selection.removeAllRanges();
+                selection.addRange(range);
+                
+                // Trigger input event
+                cssEditor.dispatchEvent(new Event('input', { bubbles: true }));
+            }
+        });
+
+        // Handle input and update highlighting
+        cssEditor.addEventListener('input', () => {
+            if (isApplyingHighlight) return;
+            
+            applyCss();
+            
+            // Save cursor position
+            const selection = window.getSelection();
+            let cursorPos = 0;
+            if (selection.rangeCount > 0) {
+                const range = selection.getRangeAt(0);
+                const preCaretRange = range.cloneRange();
+                preCaretRange.selectNodeContents(cssEditor);
+                preCaretRange.setEnd(range.endContainer, range.endOffset);
+                cursorPos = preCaretRange.toString().length;
+            }
+
+            // Update highlighting
+            isApplyingHighlight = true;
+            const plainText = getPlainText();
+            const highlighted = highlightSyntax(plainText);
+            cssEditor.innerHTML = highlighted;
+            isApplyingHighlight = false;
+
+            // Restore cursor position
+            const newRange = document.createRange();
+            const newSelection = window.getSelection();
+            let currentPos = 0;
+            let found = false;
+
+            function setCaretPosition(node) {
+                if (found) return;
+                if (node.nodeType === 3) { // Text node
+                    const length = node.length;
+                    if (currentPos + length >= cursorPos) {
+                        newRange.setStart(node, cursorPos - currentPos);
+                        newRange.collapse(true);
+                        newSelection.removeAllRanges();
+                        newSelection.addRange(newRange);
+                        found = true;
+                        return;
+                    }
+                    currentPos += length;
+                } else {
+                    for (let i = 0; i < node.childNodes.length; i++) {
+                        setCaretPosition(node.childNodes[i]);
+                        if (found) return;
+                    }
+                }
+            }
+
+            setCaretPosition(cssEditor);
+        });
+
+        flipButton.addEventListener('click', () => {
+            flipcard.classList.toggle('flipped');
+        });
+
+        // Apply initial CSS and highlighting
+        applyCss();
+        cssEditor.dispatchEvent(new Event('input'));
+    </script>
+</body>
+</html>
